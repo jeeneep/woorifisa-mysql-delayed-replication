@@ -22,8 +22,9 @@ INSERT INTO team VALUES ('jieun'), ('woojae');
 -- 데이터 확인
 SELECT * FROM team;
 ```
+![alt text](Img/select_team.png)
 
-![alt text](image.png)
+<br>
 
 ### 2. 지연 복제 설정 (Slave)
 
@@ -42,8 +43,9 @@ START REPLICA;
 -- 설정 확인 (SQL_Delay 항목 확인)
 SHOW REPLICA STATUS\G;
 ```
-![alt text](<스크린샷 2026-02-23 16.22.30.png>)
+![alt text](Img/SQL_Delay_Option.png)
 
+<br>
 
 ### 3. 데이터 삭제 사고 발생 (Master)
 
@@ -55,7 +57,10 @@ DELETE FROM team;
 -- 데이터가 비어있음을 확인 (Empty set)
 SELECT * FROM team;
 ```
-![alt text](image-2.png)
+
+![alt text](Img/select_team_empty.png)
+
+<br>
 
 ### 4. 슬레이브 데이터 보존 확인 및 보호 (Slave)
 
@@ -66,7 +71,8 @@ SELECT * FROM team;
 SELECT * FROM team; 
 -- 결과: jieun, woojae 데이터가 여전히 존재함
 ```
-![alt text](image.png)
+![alt text](Img/select_team.png)
+
 ```sql
 -- 데이터가 지워지기 전 복제 중단 (골든타임 확보)
 STOP REPLICA;
